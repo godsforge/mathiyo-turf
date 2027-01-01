@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mathiyo turf website</title>
+<meta name="claude:search" content="Sample website for Mathiyo, a football and cricket turf. Visitors pick a sport, day and hourly slots, see the total and get a ready booking message. Illustrated floodlit pitch at dusk with an animated match carousel, green and white with red accents. Also: turf booking site, sports ground landing page, box cricket booking demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600;700&display=swap">
+<style>
+:root{--turf:#0d6b3c;--deep:#08482a;--ink:#10241a;--line:#cfdcd4;--red:#cf2b22;--pale:#e9f4ec}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}h3{font-size:26px}p{margin:0;max-width:65ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 17px Saira,sans-serif;text-decoration:none;cursor:pointer}
+.btn:disabled{background:#7c8a82;cursor:not-allowed}:focus-visible{outline:3px solid #1b6ff0;outline-offset:2px}
+.note{font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 16px}.demo p{margin:auto;max-width:none}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:24px}
+.logo{font:800 30px "Saira Condensed",Impact,sans-serif;text-decoration:none;color:var(--turf);margin-right:auto}
+nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;padding:10px 0}
+@media(max-width:720px){nav{display:none}}
+.hero{position:relative;background:#3c2352;color:#fff;overflow:hidden;min-height:min(680px,88vh);display:flex}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;width:100%;padding:clamp(40px,7vw,80px) max(5vw,16px)}
+.hero h1{font-size:clamp(44px,8vw,84px);max-width:11ch}#ball{transform-origin:455px 607px;animation:shot 6s infinite}#ball .sp{transform-origin:455px 607px;animation:spin 6s infinite}#ball .sh{animation:sh 6s infinite}
+#net{transform-origin:875px 385px;animation:net 6s infinite}#beam{animation:beam 4s ease-in-out infinite alternate}
+@keyframes shot{0%,35%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.5,1)}50%{transform:translate(400px,-220px) scale(.4);animation-timing-function:ease-in}60%,88%{transform:translate(430px,-155px) scale(.38);opacity:1}92%{transform:translate(430px,-155px) scale(.38);opacity:0}93%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+@keyframes spin{0%,35%{transform:none}50%,92%{transform:rotate(700deg)}93%,100%{transform:none}}@keyframes sh{0%,35%{opacity:1}38%,93%{opacity:0}100%{opacity:1}}
+@keyframes net{0%,48%,64%,100%{transform:none}52%{transform:scale(1.04,1.05)}57%{transform:scale(.985)}}@keyframes beam{from{opacity:.75}to{opacity:1}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){section h2,.pr div,#ground li,.two svg{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}}@keyframes up{from{transform:translateY(36px)}to{transform:none}}
+.btn,.o{transition:transform .15s,background .15s}.btn:hover:enabled,a.btn:hover,.o:hover:enabled{transform:translateY(-2px)}.o[aria-pressed=true]{animation:pop .25s}@keyframes pop{50%{transform:scale(1.07)}}
+.hero p{font-size:19px;max-width:34ch;margin:14px 0 24px}
+</style>
+<div class="demo"><p>Sample website prepared for Mathiyo by God’s Forge. Prices, timings and facilities are examples.</p></div>
+<header><div class="in"><a class="logo" href="#top">Mathiyo</a><nav><a href="#sports">Sports</a><a href="#prices">Prices</a><a href="#ground">The ground</a><a href="#visit">Visit</a></nav><a class="btn" href="#book">Book</a></div></header>
+<section class="hero" id="top">
+<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Floodlit turf at dusk with a goal and a football">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#3c2352"/><stop offset="1" stop-color="#e2685a"/></linearGradient><linearGradient id="g" x2="0" y2="1"><stop stop-color="#2f9a58"/><stop offset="1" stop-color="#0d6b3c"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<pattern id="n" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H16M0 0V16" stroke="#fff" stroke-opacity=".5"/></pattern><clipPath id="c"><circle cx="455" cy="607" r="44"/></clipPath></defs>
+<path fill="url(#s)" d="M0 0H1200V470H0z"/>
+<path fill="#8d3f5f" d="M0 430q60-60 130-34 50-58 130-20 70-46 150 4 80-52 170 2 90-50 170-4 80-50 160 2 80-44 150-6 70-34 140 10V480H0z"/>
+<path fill="#4a2450" d="M0 452q20-90 46-132 30 50 40 132zM1100 452q24-110 50-150 30 50 50 150z"/>
+<path fill="#fff" opacity=".12" d="M0 360H1200V455H0z"/><g stroke="#2b1a3a" stroke-width="5"><path d="M30 340V460M230 340V460M430 340V460M630 340V460M830 340V460M1030 340V460M1180 340V460M0 342H1200"/></g>
+<path fill="url(#g)" d="M0 450H1200V700H0z"/><path fill="#fff" opacity=".08" d="M150 450H330L150 700H-130zM520 450H690L740 700H440zM880 450H1060L1330 700H1040z"/>
+<path fill="none" stroke="#fff" stroke-width="6" d="M0 470H1200M640 470 560 575H1190L1110 470"/><ellipse cx="200" cy="640" rx="260" ry="62" fill="none" stroke="#fff" stroke-width="6"/>
+<path id="net" fill="url(#n)" d="M730 300H1020V470H730z"/><path fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" d="M725 474V296H1025V474"/>
+<path id="beam" fill="url(#b)" d="M636 92H764L960 640H430zM1076 92H1184L1300 640H850z"/>
+<g fill="#2b1a3a"><path d="M694 110h12V460h-12zM1124 110h12V460h-12zM636 62H764V116H636zM1070 62H1190V116H1070z"/></g>
+<g fill="#fffbe8"><circle cx="660" cy="89" r="15"/><circle cx="700" cy="89" r="15"/><circle cx="740" cy="89" r="15"/><circle cx="1092" cy="89" r="15"/><circle cx="1130" cy="89" r="15"/><circle cx="1168" cy="89" r="15"/></g>
+<g id="ball"><ellipse class="sh" cx="455" cy="652" rx="52" ry="9" fill="#08482a"/><g class="sp"><circle cx="455" cy="607" r="44" fill="#fff"/><g clip-path="url(#c)"><path fill="#10241a" d="m455 588 19 14-7 22h-24l-7-22zM440 556h30l-15 14zM498 580l8 32-16-12zM412 580l-8 32 16-12zM426 656l4-18 16 18zM484 656l-4-18-16 18z"/><path fill="#3c2352" opacity=".2" d="M405 600q40 50 100-10v70H400z"/></g></g></g>
+</svg>
+<div class="in"><h1>Your evening game starts at Mathiyo</h1><p>Football and cricket under the lights in Perundurai. Pick a slot and get your team together.</p><a class="btn" href="#book">See free slots</a></div></section>
+
+<style>
+#book{background:var(--turf);color:#fff}
+.bk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;margin-top:24px}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:700;padding:0;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.o{min-height:48px;border:2px solid #ffffff80;border-radius:6px;background:transparent;color:#fff;font:600 16px/1.2 Saira,sans-serif;padding:6px 12px;cursor:pointer}.days .o{padding:6px 2px}.o small{display:block;font-size:13px;font-weight:500}
+.o[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}.o:disabled{background:var(--deep);border-color:var(--deep);color:#a9c9b6;cursor:not-allowed}
+.sum{background:#fff;color:var(--ink);border-radius:8px;padding:22px;align-self:start}.sum output{display:block;font:800 52px/1.1 "Saira Condensed",Impact,sans-serif;margin:8px 0}
+.sum label{display:block;font-weight:600;margin-top:12px}.sum input{width:100%;min-height:48px;font:16px Saira,sans-serif;padding:8px 12px;border:1px solid #6f8377;border-radius:6px;background:#fff;color:var(--ink)}
+.sum .btn{width:100%;margin-top:16px}#msg{white-space:pre-wrap;background:#dff5d8;border-radius:8px;padding:14px;margin-top:16px}#done .btn{background:var(--turf)}
+@media(max-width:800px){.bk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="book"><div class="in"><h2>Book your slot</h2>
+<div class="bk"><div>
+<fieldset><legend>Sport</legend><div class="row" id="sp"></div></fieldset>
+<fieldset><legend>Day</legend><div class="days" id="dy"></div></fieldset>
+<fieldset><legend>Time, tap one or more hours</legend><div class="slots" id="sl"></div></fieldset>
+<p class="note">Dark slots are taken. Availability shown here is sample data.</p></div>
+<form class="sum" id="f"><h3>Your booking</h3><output id="tot"></output><p id="det"></p>
+<label for="nm">Team or player name</label><input id="nm" required maxlength="40" autocomplete="name">
+<button class="btn" id="go">Request this slot</button>
+<div id="done" hidden aria-live="polite"><p id="msg"></p><p class="note" style="margin-top:8px">On the live site, this message opens in WhatsApp to the turf. Nothing was sent from this sample.</p><button type="button" class="btn" id="cp">Copy message</button></div></form>
+</div></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.two>div{padding:clamp(32px,5vw,64px) max(5vw,16px)}.two h2{margin-bottom:10px}.two svg{display:block;width:100%;max-width:420px;margin-top:24px}
+.fb{background:var(--pale)}.cr{background:#f6d9c6}@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#play{background:var(--ink);color:#fff}#play .hd{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:22px}
+#car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#car figure{flex:0 0 100%;margin:0;scroll-snap-align:center}
+#car canvas,#car video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#0d6b3c}@media(max-width:600px){#car canvas,#car video{aspect-ratio:5/4}}
+figcaption{font-size:19px;font-weight:600;padding-top:12px}
+</style>
+<section class="band" id="play"><div class="in"><div class="hd"><h2>A night on the turf</h2><div class="row"><button class="o" id="pv" aria-label="Previous scene">Back</button><button class="o" id="ps">Pause</button><button class="o" id="nx" aria-label="Next scene">Next</button></div></div>
+<!-- To use real footage, replace a canvas with: <video src="clip.mp4" autoplay muted loop playsinline></video> -->
+<div id="car" tabindex="0" role="region" aria-label="Match scenes"><figure><canvas role="img" aria-label="Animated football match: a pass, a shot and a goal"></canvas><figcaption>Football: one pass, one touch, goal</figcaption></figure><figure><canvas role="img" aria-label="Animated box cricket: a bowler runs in and the batter hits into the net"></canvas><figcaption>Box cricket: hit it as hard as you like, the net brings it back</figcaption></figure><figure><canvas role="img" aria-label="Animated penalty: the keeper dives and saves"></canvas><figcaption>Penalties: winner stays on</figcaption></figure></div></div></section>
+<section class="two" id="sports">
+<div class="fb"><h2>Football</h2><p>Five or six a side, with goals and nets in place. Bring your team, or split into two and play.</p>
+<svg viewBox="0 0 420 220" role="img" aria-label="Football pitch from above"><path fill="#0d6b3c" d="M0 0H420V220H0z"/><path fill="#1b8049" d="M60 0h60v220H60zM180 0h60v220h-60zM300 0h60v220h-60z"/><g fill="none" stroke="#fff" stroke-width="4"><path d="M14 14H406V206H14zM210 14V206M14 62H74V158H14M406 62H346V158H406"/><circle cx="210" cy="110" r="36"/></g><circle cx="248" cy="92" r="8" fill="#fff"/></svg></div>
+<div class="cr"><h2>Box cricket</h2><p>Netted on all sides, so every hit stays in play. Good for quick six or eight over matches.</p>
+<svg viewBox="0 0 420 220" role="img" aria-label="Cricket pitch from above with a red ball"><path fill="#0d6b3c" d="M0 0H420V220H0z"/><path fill="#1b8049" d="M0 0h420v44H0zM0 88h420v44H0zM0 176h420v44H0z"/><path fill="#d9b382" d="M70 78H350V142H70z"/><path stroke="#fff" stroke-width="4" d="M104 72V148M316 72V148"/><g fill="#10241a"><circle cx="86" cy="100" r="4"/><circle cx="86" cy="110" r="4"/><circle cx="86" cy="120" r="4"/><circle cx="334" cy="100" r="4"/><circle cx="334" cy="110" r="4"/><circle cx="334" cy="120" r="4"/></g><circle cx="240" cy="98" r="10" fill="#cf2b22"/><path d="M233 91 247 105" stroke="#fff" stroke-width="2"/></svg></div>
+</section>
+
+<style>
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:28px 0 16px}.pr div{border-top:4px solid var(--turf);padding-top:14px}.pr b{display:block;font:800 clamp(44px,7vw,68px)/1 "Saira Condensed",Impact,sans-serif;margin:6px 0}
+@media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr)}}
+#ground{background:var(--deep);color:#fff}#ground ul{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}#ground li{border-top:1px solid #ffffff55;padding:16px 0}#ground b{display:block;font-size:20px}
+</style>
+<section class="band" id="prices"><div class="in"><h2>Prices per hour, for the whole turf</h2>
+<div class="pr"><div>Weekday, 6 am to 5 pm<b>₹600</b>Daylight hours</div><div>Weekday, 5 pm to 11 pm<b>₹900</b>Floodlights included</div><div>Saturday and Sunday<b>₹1,000</b>All day, lights included</div></div>
+<p class="note">Sample prices. The turf’s own rates go here.</p></div></section>
+<section class="band" id="ground"><div class="in"><h2>Everything ready when you arrive</h2>
+<ul><li><b>Floodlights</b>Play after work, until 11 pm.</li><li><b>Full netting</b>Less time chasing the ball.</li><li><b>Parking</b>Space for bikes and cars.</li><li><b>Drinking water</b>Refill between games.</li><li><b>Bats, balls and bibs</b>Ask at the counter.</li><li><b>Tournaments</b>Block the turf for a full day.</li></ul>
+<p class="note" style="margin-top:18px">Sample facilities, to be confirmed with the turf.</p></div></section>
+
+<style>
+.v{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.v dl{margin:18px 0 0}.v dt{font-weight:700}.v dd{margin:0 0 14px}
+details{border-top:1px solid var(--line);padding:6px 0}summary{font-weight:600;padding:10px 0;cursor:pointer}@media(max-width:700px){.v{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--turf);color:#fff;padding:32px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}footer .logo{color:#fff}
+</style>
+<section class="band" id="visit"><div class="in v"><div><h2>Find us</h2><dl><dt>Open</dt><dd>Every day, 6 am to 11 pm (sample)</dd><dt>Address</dt><dd>Perundurai area, Erode district. The full address and a Google Maps button go here</dd><dt>Phone and WhatsApp</dt><dd>Mathiyo’s number goes here</dd></dl></div>
+<div><h2>Before you play</h2><div style="margin-top:18px"><details open><summary>What should I wear?</summary><p>Turf shoes or flat sports shoes. Metal studs damage the surface.</p></details><details><summary>When should we arrive?</summary><p>Ten minutes early, so your full hour goes to the game.</p></details><details><summary>What if it rains?</summary><p>The turf’s rain and cancellation policy goes here.</p></details></div></div></div></section>
+<footer><div class="in"><div><span class="logo">Mathiyo</span><p>Football and cricket turf, Perundurai</p></div><div><p><b>Sample website by God’s Forge</b></p><p>godsforgetech@gmail.com</p><p>63817 86149</p></div></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),now=new Date(),days=[...Array(7)].map((_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));
+const hr=h=>(h%12||12)+(h<12?' am':' pm'),inr=n=>'₹'+n.toLocaleString('en-IN');
+let s={sport:'Football',day:now.getHours()>=21?1:0,hrs:[],name:''};
+const we=()=>[0,6].includes(days[s.day].getDay()),price=h=>we()?1000:h<17?600:900;
+const taken=h=>(h*7+days[s.day].getDate()*5)%11<3||(s.day===0&&h<=now.getHours());
+const dstr=()=>days[s.day].toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+const btn=(k,v,on,t,dis)=>`<button type="button" class="o" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${dis?'disabled':''}>${t}</button>`;
+function draw(){
+ $('sp').innerHTML=['Football','Cricket'].map(x=>btn('sport',x,s.sport===x,x)).join('');
+ $('dy').innerHTML=days.map((d,i)=>btn('day',i,s.day===i,`<small>${d.toLocaleDateString('en-IN',{weekday:'short'})}</small>${d.getDate()}`)).join('');
+ $('sl').innerHTML=[...Array(17)].map((_,i)=>i+6).map(h=>btn('h',h,s.hrs.includes(h),`${hr(h)}<small>${taken(h)?'Taken':inr(price(h))}</small>`,taken(h))).join('');
+ const t=s.hrs.reduce((a,h)=>a+price(h),0);
+ $('tot').textContent=inr(t);$('det').textContent=s.hrs.length?`${s.sport}, ${dstr()}. ${times()}`:'Choose a time to see your total.';
+ $('go').disabled=!s.hrs.length;
+}
+function times(){const r=[];for(const h of s.hrs){const l=r[r.length-1];l&&l[1]===h?l[1]=h+1:r.push([h,h+1])}return r.map(a=>hr(a[0])+' to '+hr(a[1])).join(', ')}
+document.querySelector('.bk').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;const{k,v}=b.dataset;
+ if(k==='sport')s.sport=v;if(k==='day'){s.day=+v;s.hrs=[]}
+ if(k==='h')s.hrs=s.hrs.includes(+v)?s.hrs.filter(x=>x!==+v):[...s.hrs,+v].sort((a,b)=>a-b);
+ $('done').hidden=true;draw();document.querySelector(`.o[data-k="${k}"][data-v="${v}"]`).focus({preventScroll:true})});
+$('nm').addEventListener('input',()=>{s.name=$('nm').value;$('done').hidden=true});
+$('f').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent=`Hi Mathiyo, I'd like to book the turf.\nName: ${s.name}\nSport: ${s.sport}\nDay: ${dstr()}\nTime: ${times()}\nTotal: ${$('tot').textContent}`;$('done').hidden=false});
+$('cp').addEventListener('click',()=>navigator.clipboard.writeText($('msg').textContent).then(()=>$('cp').textContent='Copied',()=>$('cp').textContent='Select the text to copy'));
+const hot=window.claude?.hot,start=d=>{if(d?.sport)s={...s,...d};$('nm').value=s.name;draw()};
+hot?.snapshot?.(()=>s);draw();hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+<script>{
+const car=document.getElementById('car'),cs=[...car.querySelectorAll('canvas')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t)),P=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),arc=(t,h)=>-h*4*t*(1-t);
+let c;
+const ln=(pts,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()};
+const limb=(x,y,a,l,b,m)=>{const k=[x+Math.sin(a)*l,y+Math.cos(a)*l];return[[x,y],k,[k[0]+Math.sin(b)*m,k[1]+Math.cos(b)*m]]};
+const rect=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},dot=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+// player: feet at x,y. o: d facing, ph run phase, run 0..1, kick, up(arms), jump, rot, bat angle
+function man(x,y,s,col,o={}){const{d=1,ph=0,run=0,kick=null,up=0,jump=0,rot=0,bat=null,bowl=null,skin='#8a5637'}=o;
+ c.fillStyle='#063a20aa';c.beginPath();c.ellipse(x,y+2,26*s,6*s,0,0,7);c.fill();
+ c.save();c.translate(x,y-jump);c.scale(s*d,s);c.translate(0,-48);c.rotate(rot);c.translate(0,48);
+ const lean=run*.16,sx=Math.sin(lean)*38,sy=-50-Math.cos(lean)*38;
+ const leg=(p,k)=>{let a=Math.sin(p)*.75*run+(run?0:k),b=a-Math.max(0,Math.cos(p))*1.25*run;if(k>90){a=k-100;b=a-.1}return limb(0,-48,a,24,b,24)};
+ const A=leg(ph,-.16),B=leg(ph+Math.PI,kick!==null?100+kick:.16);
+ const arm=q=>up?limb(sx,sy+4,L(0,2.7,up)*(q?1:-1),19,L(0,3,up)*(q?1:-1),18):limb(sx,sy+4,Math.sin(ph+(q?0:Math.PI))*.8*run+.12,19,Math.sin(ph+(q?0:Math.PI))*.8*run+.3+run,17);
+ if(bat===null)ln(arm(0),8,skin);
+ for(const l of[A,B]){ln(l,9,skin);const[,k,f]=l;ln([[L(k[0],f[0],.35),L(k[1],f[1],.35)],f],10,'#fff');ln([l[0],[L(0,k[0],.7),L(-48,k[1],.7)]],13,'#17202e');ln([f,[f[0]+9,f[1]+1]],8,'#10141c')}
+ ln([[0,-52],[sx,sy+5]],23,col);
+ if(bat!==null){const h=[sx+Math.sin(bat)*26,sy+8+Math.cos(bat)*26];ln([[sx,sy+6],h],8,skin);const e=[h[0]+Math.sin(bat-.2)*44,h[1]+Math.cos(bat-.2)*44];ln([h,e],5,'#5b3a1e');ln([[L(h[0],e[0],.35),L(h[1],e[1],.35)],e],11,'#e6c48e')}
+ else if(bowl!==null)ln(limb(sx,sy+4,bowl,19,bowl,19),8,skin);else ln(arm(1),8,skin);
+ dot(sx+4,sy-15,11,skin);c.fillStyle='#17110d';c.beginPath();c.arc(sx+3,sy-17,11.5,Math.PI*.95,Math.PI*2.02);c.fill();c.restore()}
+const ball=(x,y,r,g,red)=>{c.fillStyle='#063a2099';c.beginPath();c.ellipse(x,g,r*1.2,r*.35,0,0,7);c.fill();dot(x,y,r,red?'#d62d22':'#fff');if(!red){c.save();c.translate(x,y);c.rotate(x/r);for(let i=0;i<3;i++){c.rotate(2.09);dot(r*.55,0,r*.27,'#17202e')}c.restore()}};
+const mesh=(x,y,w,h,g,a,bx=0,by=0,k=0)=>{c.strokeStyle=`rgba(255,255,255,${a})`;c.lineWidth=1.2;const q=(X,Y)=>{const D=Math.hypot(X-bx,Y-by),f=k*Math.exp(-D*D/6000);return[X+f*16,Y-f*4]};c.beginPath();
+ for(let X=x;X<=x+w;X+=g)for(let Y=y;Y<=y+h;Y+=g)Y===y?c.moveTo(...q(X,Y)):c.lineTo(...q(X,Y));for(let Y=y;Y<=y+h;Y+=g)for(let X=x;X<=x+w;X+=g)X===x?c.moveTo(...q(X,Y)):c.lineTo(...q(X,Y));c.stroke()};
+function ground(bx,by,k){let g=c.createLinearGradient(0,0,0,300);g.addColorStop(0,'#2a1940');g.addColorStop(1,'#b9505a');rect(-300,-100,1500,420,g);
+ c.fillStyle='#4a2450';for(let i=-2;i<9;i++){c.beginPath();c.ellipse(i*140+40,270,95,60+(i*37%40),0,0,7);c.fill()}
+ rect(-300,232,1500,70,'#0a5530');
+ mesh(-300,-100,1500,400,20,.3,bx,by,k);for(let x=-240;x<1200;x+=180)rect(x,-100,7,402,'#1d1230');
+ g=c.createLinearGradient(0,300,0,500);g.addColorStop(0,'#37a561');g.addColorStop(1,'#0f7a44');rect(-300,300,1500,300,g);
+ c.fillStyle='#ffffff14';for(let i=-4;i<9;i+=2){c.beginPath();c.moveTo(450+(i*120-450)*1,300);c.lineTo(450+((i+1)*120-450),300);c.lineTo(450+((i+1)*120-450)*1.9,520);c.lineTo(450+(i*120-450)*1.9,520);c.fill()}
+ rect(-300,318,1500,4,'#fff');
+ for(const x of[170,730]){rect(x-4,40,8,262,'#1d1230');rect(x-42,14,84,34,'#1d1230');for(const i of[-26,0,26])dot(x+i,31,9,'#fffbe6');g=c.createLinearGradient(0,40,0,480);g.addColorStop(0,'#ffffff44');g.addColorStop(1,'#ffffff00');c.fillStyle=g;c.beginPath();c.moveTo(x-40,48);c.lineTo(x+40,48);c.lineTo(x+210,480);c.lineTo(x-210,480);c.fill()}}
+const R='#d3322a',W='#f4f4f4',Y='#f0c419';
+const goal=(x,bx,by,k)=>{mesh(x,236,100,170,14,.65,bx,by,k);ln([[x,410],[x,232],[x+100,232],[x+100,392]],8,'#fff')};
+const S=[t=>{ground(0,0,0);const k=P(t,3.1,3.25)*(1-P(t,3.3,4));goal(740,800,300,k*1.6);
+  const ce=P(t,3.3,3.5),hop=ce*Math.abs(Math.sin(t*7))*26,ph=t*11;
+  man(L(470,600,t/4),352,.95,W,{ph:ph+1,run:.9});
+  const kx=730-P(t,2.75,3.15)*25;man(kx,402,1.15,Y,{d:-1,rot:-P(t,2.8,3.15)*.9,up:P(t,2.7,2.95),jump:Math.sin(P(t,2.75,3.4)*3.14)*26});
+  const ax=L(60,250,t/1.2);man(ax+P(t,1.5,3)*120,440,1.3,R,{ph,run:t<1.15||(t>1.5&&t<3)?1:0,kick:t>=1.15&&t<1.5?Math.sin(P(t,1.1,1.5)*3.14)*1.1:null,up:ce,jump:t>3.3?hop:0});
+  const bx=L(330,520,t/2.3);man(bx,392,1.15,R,{ph:ph+2,run:t<2.45?1:0,kick:t>=2.45&&t<2.9?Math.sin(P(t,2.4,2.9)*3.14)*1.2:null,up:ce,jump:hop});
+  man(L(230,440,t/3),470,1.35,W,{ph:ph+3,run:t<3?1:0});
+  let b;if(t<1.25)b=[L(60,250,t/1.2)+36+Math.sin(ph)*5,434];else if(t<2.1){const p=P(t,1.25,2.1);b=[L(290,536,p),L(434,386,p)+arc(p,24)]}else if(t<2.55)b=[L(330,520,t/2.3)+34,386];else if(t<3.15){const p=P(t,2.55,3.15);b=[L(554,808,p),L(386,290,p)+arc(p,18)]}else{const p=P(t,3.15,3.6);b=[L(808,800,p),L(290,396,p*p)]}ball(...b,10,400+(b[0]<500?40-b[0]*.08:0))},
+ t=>{const hit=2.15,nt=3;ground(150,60,P(t,nt,nt+.1)*(1-P(t,nt+.15,nt+.9))*2);
+  c.fillStyle='#c99b66';c.beginPath();c.moveTo(150,372);c.lineTo(790,372);c.lineTo(830,452);c.lineTo(110,452);c.fill();ln([[690,374],[712,450]],4,'#fff');ln([[246,374],[226,450]],4,'#fff');
+  const st=x=>{for(const i of[0,9,18])ln([[x+i,410+i/3],[x+i,352+i/3]],5,'#f3e3c0')};st(760);st(176);
+  man(420,345,.9,W,{d:1,ph:t*9,run:t>hit&&t<3.4?.9:0});man(860,350,.9,W,{d:-1});man(580,350,.85,W,{d:-1,up:P(t,2.3,2.6)*(1-P(t,3.6,4))});
+  const bp=P(t,1,1.5);man(L(-40,250,t/1.35),416,1.25,W,{ph:t*12,run:t<1.35?1:0,bowl:t>.95?L(-2.6,3.6,bp)-3.14*0+ (bp>0&&bp<1?0:0):null});
+  const sw=P(t,2,2.35);man(706,420,1.3,R,{d:-1,bat:t<2?L(-.3,-1.2,P(t,1.2,1.9)):L(-1.2,2.5,sw)-(t>3.4?P(t,3.4,4)*2.4:0),skin:'#7a4a2e'});
+  let b;if(t>1.3&&t<1.75){const p=P(t,1.3,1.75);b=[L(292,560,p),L(290,424,p*p)]}else if(t>=1.75&&t<hit){const p=P(t,1.75,hit);b=[L(560,664,p),L(424,372,p)]}else if(t>=hit&&t<nt){const p=P(t,hit,nt);b=[L(664,150,p),L(372,60,p)+arc(p,40)]}else if(t>=nt){const p=P(t,nt,3.9);b=[L(150,210,p),L(60,348,p*p)]}if(b)ball(...b,7,b[1]>340?Math.max(b[1]+6,350):430,1)},
+ t=>{ground(0,0,0);goal(740,0,0,0);ln([[740,410],[560,410],[520,326]],4,'#fff');dot(560,440,5,'#fff');
+  const sv=P(t,2.05,2.35),win=P(t,2.9,3.1);
+  [[90,R],[150,R],[210,W],[270,W]].forEach(([x,q],i)=>man(x,350,.9,q,{up:q===W?win:0,jump:q===W?win*Math.abs(Math.sin(t*7+i))*22:0}));
+  man(L(330,505,P(t,.6,1.7)),436,1.3,R,{ph:t*11,run:t>.6&&t<1.7?1:0,kick:t>=1.7&&t<2.1?Math.sin(P(t,1.65,2.1)*3.14)*1.2:null});
+  const g=P(t,2.9,3.2);man(725-sv*22*(1-g),412,1.2,Y,{d:-1,rot:-.95*sv*(1-g),up:Math.max(P(t,1.95,2.2)*(1-g),g),jump:Math.sin(P(t,2,2.8)*3.14)*48+g*Math.abs(Math.sin(t*7))*20,ph:t*5,run:0});
+  let b;if(t<1.85)b=[552,430];else if(t<2.3){const p=P(t,1.85,2.3);b=[L(552,668,p),L(430,300,p)]}else{const p=P(t,2.3,3.3);b=[L(668,430,p),L(300,462,p)+arc(p,50)]}ball(...b,10,Math.max(440,b[1]+9))}];
+let run=!still,T=1,last=0,cur=0;
+function paint(i,t){const e=cs[i],r=Math.min(2,devicePixelRatio||1),w=e.clientWidth,h=e.clientHeight;if(!w)return;if(e.width!==Math.round(w*r)){e.width=Math.round(w*r);e.height=Math.round(h*r)}
+ c=e.getContext('2d');const k=Math.max(w/900,h/500)*r,fx=[.68,.6,.68][i];c.setTransform(k,0,0,k,(e.width-900*k)*fx,e.height-500*k);S[i](t)}
+const all=()=>cs.forEach((_,i)=>paint(i,2.2));
+let seen=true;const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting});io.observe(car);
+const go=i=>{i=(i+3)%3;car.scrollTo({left:car.children[i].offsetLeft-car.children[0].offsetLeft,behavior:still?'auto':'smooth'})};
+car.addEventListener('scroll',()=>{const n=Math.round(car.scrollLeft/car.clientWidth);if(n!==cur&&n<3){cur=n;T=0}});
+function tick(n){const d=Math.min(.05,(n-last)/1000);last=n;if(run&&seen){T+=d;if(T>=10){T=0;go(cur+1)}paint(cur,T%5)}requestAnimationFrame(tick)}
+const pb=document.getElementById('ps'),lab=()=>pb.textContent=run?'Pause':'Play';
+pb.onclick=()=>{run=!run;lab()};document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('nx').onclick=()=>go(cur+1);
+car.addEventListener('keydown',e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m){e.preventDefault();go(cur+m)}});
+const ro=new ResizeObserver(all);ro.observe(car);lab();all();requestAnimationFrame(tick);
+}</script></body></html>
