@@ -35,7 +35,7 @@ nav{display:flex;gap:28px;font-weight:600;font-size:15px}nav a{text-decoration:n
 @media(max-width:780px){.hero>.in{min-height:clamp(600px,calc(100svh - 172px),720px);justify-content:space-between}.hero .in::after{background:linear-gradient(#071a13f5 0,#071a13c0 38%,#071a1300 56%)}.hero p{font-size:17px;margin-top:14px}.q{width:100%}}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){section h2,.bento>*,.led>div{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}}@keyframes up{from{transform:translateY(40px) scale(.97)}}
 </style>
-<header id="top"><div class="in"><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b3261e"/><path d="M13 4q9 16 0 32M27 4q-9 16 0 32" fill="none" stroke="#f5f1e6" stroke-width="2" stroke-dasharray="3 2.4"/></svg>Mathiyo Turf</a><nav id="mn"><a href="#book">Book a slot</a><a href="#turf">The turf</a><a href="#play">Matches</a><a href="#prices">Prices</a><a href="#visit">Visit</a></nav><a class="btn" href="#book">Book</a><button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6H21"/><path d="M3 12H21"/><path d="M3 18H21"/></svg></button></div></header>
+<header id="top"><div class="in"><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b3261e"/><path d="M13 4q9 16 0 32M27 4q-9 16 0 32" fill="none" stroke="#f5f1e6" stroke-width="2" stroke-dasharray="3 2.4"/></svg>Mathiyo Turf</a><nav id="mn"><a href="#book">Book a slot</a><a href="#turf">The turf</a><a href="#play">Matches</a><a href="#prices">Prices</a><a href="#plans">Plans</a><a href="#visit">Visit</a></nav><a class="btn" href="#book">Book</a><button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6H21"/><path d="M3 12H21"/><path d="M3 18H21"/></svg></button></div></header>
 <section class="hero"><div class="in"><canvas id="hc" role="img" aria-label="Animated night cricket: a bowler runs in and the batter hits the ball into the net"></canvas>
 <div><h1>Cricket nights at Mathiyo Turf</h1><p>Box cricket and football under floodlights in Perundurai.</p></div>
 <div class="q"><b id="qt">Next free slots</b><div class="row" id="qs"></div><p class="note">Sample availability. Tap a time to start booking.</p></div></div></section>
@@ -104,6 +104,18 @@ footer{padding:0 max(4vw,16px) 16px}footer .in{background:var(--red);color:#fff;
 <section class="band" id="prices"><div class="in"><h2>One price for the whole turf, by the hour</h2>
 <div class="led"><div><h3>Weekday, daytime</h3><span class="big">₹600</span><p>6 am to 5 pm</p></div><div class="hi"><h3>Weekday, under lights</h3><span class="big">₹900</span><p>5 pm to 11 pm, floodlights included</p></div><div><h3>Saturday and Sunday</h3><span class="big">₹1,000</span><p>All day, lights included</p></div></div>
 <p class="note">Sample prices. The turf’s own rates go here.</p></div></section>
+<style>
+#plans{padding-top:0}#plans .hd{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}#plans .hd p{margin-top:12px}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0 16px}.pl>div{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);padding:clamp(24px,3.4vw,40px)}.pl .mo{background:var(--night);color:var(--ivory)}
+.pl h3{font-size:26px}.pl .big{display:block;font-size:clamp(52px,7vw,80px);margin:26px 0 8px}.pl ul{list-style:none;margin:22px 0 28px;padding:0}.pl li{border-top:1px solid var(--line);padding:12px 0}.pl .mo li{border-color:#f5f1e633}.pl .btn{margin-top:auto}
+#pm{background:#dff5d8;border-radius:var(--r);padding:24px;margin-bottom:16px}#pm p:first-child{white-space:pre-wrap}#pm .btn{margin-top:14px;background:var(--green)}
+@media(max-width:780px){.pl{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section class="band" id="plans"><div class="in"><div class="hd"><div><h2>Weekly and monthly plans</h2><p>Your team keeps the same hour, Monday to Friday, and pays less per game.</p></div><div class="row" id="pt" role="group" aria-label="Time of day"><button class="o" data-t="e" aria-pressed="true">Evening</button><button class="o" data-t="d" aria-pressed="false">Daytime</button></div></div>
+<div class="pl"><div><h3>Weekly</h3><b class="big" id="wp">₹4,000</b><p id="wn">₹800 an hour. Save ₹500 on hourly booking.</p><ul><li>5 hours, one each weekday</li><li>Your slot is held all week</li><li>Cricket or football, choose each day</li></ul><button class="btn" data-p="w">Ask for the weekly plan</button></div>
+<div class="mo"><h3>Monthly</h3><b class="big" id="mp">₹15,000</b><p id="mw">₹750 an hour. Save ₹3,000 on hourly booking.</p><ul><li>20 hours, one each weekday for 4 weeks</li><li>Your slot is held all month</li><li>Cricket or football, choose each day</li></ul><button class="btn" data-p="m">Ask for the monthly plan</button></div></div>
+<div id="pm" hidden aria-live="polite"><p id="px"></p><p class="note" style="margin-top:8px">On the live site, this message opens in WhatsApp to the turf. Nothing was sent from this sample.</p><button class="btn" id="pc">Copy message</button></div>
+<p class="note">Sample plans and prices. The turf’s own offers go here.</p></div></section>
 <section class="band" id="visit" style="padding-top:0;padding-bottom:16px"><div class="in v"><div><h2>Find us</h2><dl><dt>Open</dt><dd>Every day, 6 am to 11 pm (sample)</dd><dt>Address</dt><dd>Perundurai area, Erode district. The full address and a Google Maps button go here</dd><dt>Phone and WhatsApp</dt><dd>Mathiyo Turf’s number goes here</dd></dl></div>
 <div><h2>Before you play</h2><div style="margin-top:26px"><details open><summary>What should I wear?</summary><p>Turf shoes or flat sports shoes. Metal spikes damage the surface.</p></details><details><summary>When should we arrive?</summary><p>Ten minutes early, so your full hour goes to the game.</p></details><details><summary>What if it rains?</summary><p>The turf’s rain and cancellation policy goes here.</p></details></div></div></div></section>
 <footer><div class="in"><h2>Get your team together tonight</h2><a class="btn" href="#book">Book the pitch</a><div class="ro"><div><b>Mathiyo Turf</b><p>Box cricket and football, Perundurai</p></div><div><b>Sample website by God’s Forge</b><p>godsforgetech@gmail.com</p><p>63817 86149</p></div></div></div></footer>
@@ -113,6 +125,15 @@ footer{padding:0 max(4vw,16px) 16px}footer .in{background:var(--red);color:#fff;
 const b=document.getElementById('mb'),n=document.getElementById('mn'),set=o=>{n.classList.toggle('on',o);b.setAttribute('aria-expanded',o)};
 b.onclick=()=>set(!n.classList.contains('on'));n.onclick=e=>e.target.closest('a')&&set(false);
 document.addEventListener('click',e=>e.target.closest('header')||set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('on')){set(false);b.focus()}});
+}</script>
+<script>{
+// plans: [price, hours]. Hourly rates match the price cards above.
+const $=i=>document.getElementById(i),rate={e:900,d:600},plan={e:{w:[4000,5],m:[15000,20]},d:{w:[2700,5],m:[10000,20]}},inr=n=>'₹'+n.toLocaleString('en-IN');let t='e';
+const show=()=>{for(const[k,a,b]of[['w','wp','wn'],['m','mp','mw']]){const[p,h]=plan[t][k];$(a).textContent=inr(p);$(b).textContent=`${inr(p/h)} an hour. Save ${inr(rate[t]*h-p)} on hourly booking.`}document.querySelectorAll('#pt .o').forEach(o=>o.setAttribute('aria-pressed',o.dataset.t===t));$('pm').hidden=true};
+$('pt').onclick=e=>{const o=e.target.closest('.o');if(o){t=o.dataset.t;show()}};
+document.querySelector('.pl').onclick=e=>{const o=e.target.closest('.btn');if(!o)return;const k=o.dataset.p,[p,h]=plan[t][k];$('px').textContent=`Hi Mathiyo Turf, I'd like the ${k==='w'?'weekly':'monthly'} plan.\nTime: ${t==='e'?'Evening, 5 pm to 11 pm':'Daytime, 6 am to 5 pm'}\nHours: ${h}, Monday to Friday\nPrice: ${inr(p)}`;$('pc').textContent='Copy message';$('pm').hidden=false;$('pm').scrollIntoView({block:'center'})};
+$('pc').onclick=()=>navigator.clipboard.writeText($('px').textContent).then(()=>$('pc').textContent='Copied',()=>$('pc').textContent='Select the text to copy');
+show();
 }</script>
 <script>{
 const $=i=>document.getElementById(i),now=new Date(),days=[...Array(7)].map((_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));
