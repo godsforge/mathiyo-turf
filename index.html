@@ -87,11 +87,12 @@ fieldset{border:0;padding:0;margin:0 0 28px}legend{font-weight:700;padding:0;mar
 #play .hd{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;margin-bottom:28px}
 #car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#car figure{flex:0 0 100%;margin:0;scroll-snap-align:center}
 #car canvas,#car video{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:20px;background:var(--green)}@media(max-width:600px){#car canvas,#car video{aspect-ratio:1/1}}
+.vw{position:relative}#car .vw video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .4s}#car .vw video.on{opacity:1}
 figcaption{padding-top:16px;color:var(--soft)}figcaption b{display:block;color:var(--ivory);font-size:20px;letter-spacing:-.02em}
 </style>
 <section class="band" id="play"><div class="in"><div class="hd"><h2>Every ball under the lights</h2><div class="row"><button class="o" id="pv" aria-label="Previous scene">Back</button><button class="o" id="ps">Pause</button><button class="o" id="nx" aria-label="Next scene">Next</button></div></div>
 <!-- To use real footage, replace a canvas with: <video src="clip.mp4" autoplay muted loop playsinline></video> -->
-<div id="car" tabindex="0" role="region" aria-label="Match scenes"><figure><canvas role="img" aria-label="Animated box cricket: the batter hits the ball into the net"></canvas><figcaption><b>Into the net</b>The ball always comes back.</figcaption></figure><figure><canvas role="img" aria-label="Animated box cricket: the bowler hits the stumps and the team celebrates"></canvas><figcaption><b>Clean bowled</b>True bounce off the mat, ball after ball.</figcaption></figure><figure><canvas role="img" aria-label="Animated football match: a pass, a shot and a goal"></canvas><figcaption><b>Football night</b>One pass, one touch, goal.</figcaption></figure></div></div></section>
+<div id="car" tabindex="0" role="region" aria-label="Match scenes"><figure><canvas role="img" aria-label="Animated box cricket: the batter hits the ball into the net"></canvas><figcaption><b>Into the net</b>The ball always comes back.</figcaption></figure><figure><canvas role="img" aria-label="Animated box cricket: the bowler hits the stumps and the team celebrates"></canvas><figcaption><b>Clean bowled</b>True bounce off the mat, ball after ball.</figcaption></figure><figure><div class="vw"><canvas role="img" aria-label="Football match at night on artificial turf"></canvas><video muted loop playsinline preload="none" src="https://assets.mixkit.co/videos/43485/43485-720.mp4" aria-hidden="true"></video></div><figcaption><b>Football night</b>Five or six a side under the lights. Stock video from Mixkit, not filmed at Mathiyo Turf.</figcaption></figure><figure><div class="vw"><canvas role="img" aria-label="Penalty kick at night, seen through the goal net"></canvas><video muted loop playsinline preload="none" src="https://assets.mixkit.co/videos/43495/43495-720.mp4" aria-hidden="true"></video></div><figcaption><b>Penalties</b>One kick to settle it. Stock video from Mixkit, not filmed at Mathiyo Turf.</figcaption></figure></div></div></section>
 
 <style>
 .led{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:32px 0 16px}.led>div{background:var(--card);border-radius:var(--r);padding:30px}.led .hi{background:var(--green);color:var(--ivory)}.led h3{font-size:20px}.led .big{display:block;font-size:clamp(48px,6vw,72px);margin:28px 0 6px}
@@ -219,18 +220,21 @@ const S=[cricket(0),cricket(1),t=>{ground(0,0,0);const k=P(t,3.1,3.25)*(1-P(t,3.
   const bx=L(330,520,t/2.3);man(bx,392,1.15,R,{ph:ph+2,run:t<2.45?1:0,kick:t>=2.45&&t<2.9?Math.sin(P(t,2.4,2.9)*3.14)*1.2:null,up:ce,jump:hop});
   man(L(230,440,t/3),470,1.35,W,{ph:ph+3,run:t<3?1:0});
   let b;if(t<1.25)b=[L(60,250,t/1.2)+36+Math.sin(ph)*5,434];else if(t<2.1){const p=P(t,1.25,2.1);b=[L(290,536,p),L(434,386,p)+arc(p,24)]}else if(t<2.55)b=[L(330,520,t/2.3)+34,386];else if(t<3.15){const p=P(t,2.55,3.15);b=[L(554,808,p),L(386,290,p)+arc(p,18)]}else{const p=P(t,3.15,3.6);b=[L(808,800,p),L(290,396,p*p)]}ball(...b,10,400+(b[0]<500?40-b[0]*.08:0))}];
+S.push(S[2]);const vs=[...car.children].map(f=>f.querySelector('video'));vs.forEach(v=>v&&v.addEventListener('playing',()=>v.classList.add('on')));
 let HT=3.1,hs=true,run=!still,T=1,last=0,cur=0;
 function paint(i,t){const e=cs[i],r=Math.min(2,devicePixelRatio||1),w=e.clientWidth,h=e.clientHeight;if(!w)return;if(e.width!==Math.round(w*r)){e.width=Math.round(w*r);e.height=Math.round(h*r)}
- c=e.getContext('2d');const k=Math.max(w/900,h/500)*r,fx=[.8,.84,.68][i];c.setTransform(k,0,0,k,(e.width-900*k)*fx,e.height-500*k);S[i](t)}
+ c=e.getContext('2d');const k=Math.max(w/900,h/500)*r,fx=[.8,.84,.68,.68][i];c.setTransform(k,0,0,k,(e.width-900*k)*fx,e.height-500*k);S[i](t)}
 const hc=document.getElementById('hc');
 // hero: same delivery, closer camera, slow motion around the shot
 function hero(n){const r=Math.min(2,devicePixelRatio||1),w=hc.clientWidth,h=hc.clientHeight,W=Math.round(w*r),H=Math.round(h*r);if(!w)return;if(hc.width!==W||hc.height!==H){hc.width=W;hc.height=H}
  const m=n%8,t=m<2.1?m/2.1*1.95:m<4.3?1.95+(m-2.1)/2.2*.6:2.55+(m-4.3)/3.7*2.45,nar=w<780;c=hc.getContext('2d');const k=(nar?Math.min(h/640,(h-574)/150):Math.max(w/900,h/500)*1.12)*r;c.setTransform(k,0,0,k,W*(nar?.62:.76)-700*k,(nar?(h-276)*r:H*.86)-420*k);S[0](t)}
 const all=()=>{cs.forEach((_,i)=>paint(i,2.2));hero(HT)};
 let seen=true;const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting});io.observe(car);const ho=new IntersectionObserver(e=>{hs=e[e.length-1].isIntersecting});ho.observe(hc);
-const go=i=>{i=(i+3)%3;car.scrollTo({left:car.children[i].offsetLeft-car.children[0].offsetLeft,behavior:still?'auto':'smooth'})};
-car.addEventListener('scroll',()=>{const n=Math.round(car.scrollLeft/car.clientWidth);if(n!==cur&&n<3){cur=n;T=0}});
-function tick(n){const d=Math.min(.05,(n-last)/1000);last=n;if(!still&&hs){HT+=d;hero(HT)}if(run&&seen){T+=d;if(T>=10){T=0;go(cur+1)}paint(cur,T%5)}requestAnimationFrame(tick)}
+const go=i=>{i=(i+cs.length)%cs.length;car.scrollTo({left:car.children[i].offsetLeft-car.children[0].offsetLeft,behavior:still?'auto':'smooth'})};
+car.addEventListener('scroll',()=>{const n=Math.round(car.scrollLeft/car.clientWidth);if(n!==cur&&n<cs.length){cur=n;T=0}});
+// stock clips play only while their slide is on screen
+const vids=()=>vs.forEach((v,i)=>{if(!v)return;const go=run&&seen&&i===cur;if(go&&v.paused&&!v.dataset.w){v.dataset.w=1;v.play().catch(()=>{}).then(()=>delete v.dataset.w)}else if(!go&&!v.paused)v.pause()});
+function tick(n){vids();const d=Math.min(.05,(n-last)/1000);last=n;if(!still&&hs){HT+=d;hero(HT)}if(run&&seen){T+=d;if(T>=10){T=0;go(cur+1)}paint(cur,T%5)}requestAnimationFrame(tick)}
 const pb=document.getElementById('ps'),lab=()=>pb.textContent=run?'Pause':'Play';
 pb.onclick=()=>{run=!run;lab()};document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('nx').onclick=()=>go(cur+1);
 car.addEventListener('keydown',e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m){e.preventDefault();go(cur+m)}});
